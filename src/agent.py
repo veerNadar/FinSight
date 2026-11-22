@@ -110,8 +110,7 @@ def _invoke_agent_with_retry(question):
 def run_agent_query(question: str) -> str:
     """
     Public entry point: takes a plain-text question, runs it through the agent,
-    and returns just the final answer text. This is what the Streamlit frontend
-    will call later.
+    and returns just the final answer text. Used by the Streamlit frontend.
     """
     try:
         response = _invoke_agent_with_retry(question)
@@ -127,6 +126,32 @@ def run_agent_query(question: str) -> str:
         return ("I ran into trouble processing this question, likely because it required too many "
                 "steps to research fully. Please try breaking it into smaller, more specific "
                 "questions (e.g. one year or metric at a time).")
+
+
+def run_agent_query_with_contexts(question: str):
+    """
+    Like run_agent_query, but also returns the actual tool outputs the agent used
+    while answering - needed for accurate RAGAS faithfulness evaluation, since we
+    need to check the answer against what the agent ACTUALLY retrieved, not a
+    separate, possibly-different retrieval call.
+
+    Returns: (answer: str, contexts: list[str])
+    """
+    try:
+        response = _invoke_agent_with_retry(question)
+        final_message = response["messages"][-1]
+        answer = final_message.content
+
+        # Extract all tool message contents from the trace - these are the actual
+        # pieces of information the agent used to construct its answer.
+        contexts = [
+            msg.content for msg in response["messages"]
+            if msg.type == "tool" and msg.content
+        ]
+
+        return answer, contexts
+    except (GraphRecursionError, RateLimitError, BadRequestError) as e:
+        return run_agent_query(question), []
 
 
 if __name__ == "__main__":
