@@ -1,0 +1,58 @@
+[
+  {
+    "question": "What was Infosys's operating margin in FY2024-25?",
+    "answer": "Infosys reported a consolidated operating margin of **21.1 %** for FY 2024‑25 (the year ended 31 March 2025).",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9186818456241076,
+    "note": null
+  },
+  {
+    "question": "How many employees does Infosys have?",
+    "answer": "Infosys reported a total permanent headcount of **3,23,578 employees as of 31 March 2025** (FY 2024‑25).  \nIn the prior year, the permanent headcount was **3,17,240 employees as of 31 March 2024** (FY 2023‑24).\n\nA separate sustainability (BRSR) table adds 25,018 non‑permanent staff, giving a combined total of **3,48,596** employees, but the primary headcount figures above refer to permanent employees.",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.6249561308925011,
+    "note": null
+  },
+  {
+    "question": "What was Infosys's revenue growth in FY2024-25?",
+    "answer": "Infosys’s revenue grew **6.1 %** in FY 2024‑25 on a rupee basis (₹1,62,990 crore). In US‑dollar terms the growth was 3.9 % (≈$19,277 million), and 4.2 % in constant‑currency terms.",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8451878610024917,
+    "note": null
+  },
+  {
+    "question": "What did Infosys say about their AI strategy?",
+    "answer": "Infosys says its AI strategy is built around using enterprise‑wide artificial‑intelligence capabilities to make businesses more resilient, agile and productive. The company emphasizes that AI will help personalize experiences for both customers and employees, enable the launch of new, disruptive products and services, and complement human capabilities across the organization. By leveraging its leadership position in AI, Infosys believes it is well‑placed to capture emerging market opportunities and drive better business outcomes for its clients.",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8536363441707486,
+    "note": null
+  },
+  {
+    "question": "What is Infosys's current stock price?",
+    "answer": "As of 11 December 2026, Infosys Ltd shares were trading at ₹1,205.00 on the NSE (the most recent price available).",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7806765147384261,
+    "note": null
+  },
+  {
+    "question": "What did Infosys say about revenue growth, and what's the sentiment?",
+    "answer": "Infosys reported that its FY 2024‑25 revenue rose 6.1 % in rupee terms (₹1,62,990 cr). In U.S.‑dollar terms the revenue was $19,277 million, reflecting a 3.9 % increase on a reported‑currency basis and a 4.2 % rise in constant‑currency terms. The company explained that the reported growth includes the impact of currency fluctuations and that it also presents constant‑currency growth to show the underlying “real” increase, noting that value‑based selling, lean‑automation productivity gains, currency effects, acquisitions and revenue‑mix changes partially offset a decline in volume.\n\nSentiment of the commentary: neutral.",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.6924033664412343,
+    "note": null
+  },
+  {
+    "question": "What was Infosys's return on equity in FY2024-25?",
+    "answer": "Infosys’s return on equity (ROE) for FY 2024‑25 was **29.0 %**.",
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.877369102647615,
+    "note": null
+  },
+  {
+    "question": "What is the latest news about Infosys?",
+    "answer": "**Latest Infosys news (as of December 2026)**  \n\n- **Strategic AI partnership:** Infosys announced a collaboration with the TITAN Group to drive AI‑led digital transformation for both companies. The partnership focuses on joint development of AI solutions, co‑innovation labs, and leveraging Infosys’ AI platforms across TITAN’s businesses.  \n\n- **CMMI AI Maturity achievement:** In November 2026, Infosys became the world’s first organization to attain **CMMI AI Maturity (AIM) Level 5**, highlighting its advanced AI governance and operational excellence.  \n\n- **Investor roadshow:** Infosys scheduled a series of investor roadshows across major U.S. cities (San Francisco, Boston, New York) for December 2026, with CFO Jayesh Sanghrajka leading the engagements.  \n\n- **Stock movement:** On 11 Dec 2026, Infosys shares fell ≈1.1 % to **₹1,214.60**, reflecting market reaction to the latest announcements.",
+    "faithfulness": null,
+    "answer_relevancy": null,
+    "note": "Judge error: BadRequestError: Error code: 400 - {'error': {'message': \"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'inva"
+  }
+]

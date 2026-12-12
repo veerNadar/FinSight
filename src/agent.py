@@ -167,10 +167,19 @@ def _clean_answer(text: str) -> str:
     return re.sub(r"【[^】]*】", "", text).strip()
 
 
+def _log_retry(retry_state):
+    """Print the real error each time a retry happens, so failures are visible in the terminal."""
+    exc = retry_state.outcome.exception()
+    print(f"[FinSight] {type(exc).__name__} on attempt {retry_state.attempt_number} - retrying. "
+          f"Details: {str(exc)[:300]}")
+
+
 @retry(
-    retry=retry_if_exception_type(RateLimitError),
+    retry=retry_if_exception_type((RateLimitError, BadRequestError)),
     wait=wait_exponential(multiplier=1, min=2, max=20),
-    stop=stop_after_attempt(5)
+    stop=stop_after_attempt(4),
+    reraise=True,          # after the last attempt, raise the ORIGINAL error (so we can handle it)
+    before_sleep=_log_retry,
 )
 def _invoke_agent_with_retry(question):
     _reset_call_log()
@@ -178,6 +187,19 @@ def _invoke_agent_with_retry(question):
         {"messages": [("user", question)]},
         config={"recursion_limit": 15}
     )
+
+
+def _friendly_error(exc):
+    """Log the real error to the terminal and return a user-friendly message."""
+    print(f"[FinSight] FAILED: {type(exc).__name__}: {str(exc)[:400]}")
+    if isinstance(exc, GraphRecursionError):
+        return ("I wasn't able to fully answer this within my step limit. This usually happens "
+                "with questions needing many distinct facts at once - try asking about fewer "
+                "items (e.g. one or two years/metrics) per question.")
+    if isinstance(exc, RateLimitError):
+        return "I'm currently rate-limited by the LLM provider. Please wait a minute and try again."
+    return ("The AI model returned an invalid response while using its tools. "
+            "Please click again, or rephrase the question.")
 
 
 def run_agent_query(question: str) -> str:
@@ -189,16 +211,8 @@ def run_agent_query(question: str) -> str:
         response = _invoke_agent_with_retry(question)
         final_message = response["messages"][-1]
         return _clean_answer(final_message.content)
-    except GraphRecursionError:
-        return ("I wasn't able to fully answer this within my step limit. This usually happens "
-                "with questions needing many distinct facts at once - try asking about fewer "
-                "items (e.g. one or two years/metrics) per question.")
-    except RateLimitError:
-        return "I'm currently rate-limited by the LLM provider. Please wait a moment and try again."
-    except BadRequestError:
-        return ("I ran into trouble processing this question, likely because it required too many "
-                "steps to research fully. Please try breaking it into smaller, more specific "
-                "questions (e.g. one year or metric at a time).")
+    except (GraphRecursionError, RateLimitError, BadRequestError) as e:
+        return _friendly_error(e)
 
 
 def run_agent_query_with_contexts(question: str):
@@ -219,8 +233,8 @@ def run_agent_query_with_contexts(question: str):
         ]
 
         return answer, contexts
-    except (GraphRecursionError, RateLimitError, BadRequestError):
-        return run_agent_query(question), []
+    except (GraphRecursionError, RateLimitError, BadRequestError) as e:
+        return _friendly_error(e), []
 
 
 if __name__ == "__main__":
